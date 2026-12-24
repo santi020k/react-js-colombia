@@ -81,3 +81,7 @@ the website. It needs, once:
 2. A GitHub environment named `production`, limited to `main`.
 3. `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN` in Doppler under `react-js-colombia/prd`, synced to
    that environment. Limit the token to editing Cloudflare Pages.
+
+## License
+
+The source is public for reference only. See [LICENSE](LICENSE).

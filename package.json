@@ -5,7 +5,7 @@
   "description": "The ReactJS Colombia website: featured talks from its meetups in Medellín and the first news of the community that comes next.",
   "homepage": "https://react.santi020k.com",
   "repository": "github:santi020k/react-js-colombia",
-  "license": "UNLICENSED",
+  "license": "SEE LICENSE IN LICENSE",
   "author": "Santiago Molina (https://santi020k.com)",
   "type": "module",
   "scripts": {
