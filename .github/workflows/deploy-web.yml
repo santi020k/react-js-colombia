@@ -1,0 +1,151 @@
+name: Deploy Web
+
+on:
+  # Every main update runs the plan. `quality deploy` compares the website with its last recorded
+  # deployment, so a commit that no website input uses installs and builds nothing, and a change
+  # whose deployment failed stays pending until a run deploys it. Do not add path filters: the
+  # `deploy` section of quality.yml lists the website inputs.
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      force:
+        description: Deploy even if the website has not changed since its last deployment, for example after rotating a secret.
+        type: boolean
+        default: false
+
+concurrency:
+  group: deploy-web-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  plan:
+    name: Plan website deployment
+    if: github.ref == 'refs/heads/main' && github.repository == 'santi020k/react-js-colombia'
+    permissions:
+      contents: read
+      deployments: read
+    uses: santi020k/quality/.github/workflows/reusable-deploy-plan.yml@92057e0741feb659d2e6b7fc7adea1a91fbea2fb # v4.5.1
+    with:
+      target: web
+      force: ${{ inputs.force || false }}
+
+  build:
+    name: Qualify website
+    needs: plan
+    if: github.ref == 'refs/heads/main' && needs.plan.outputs.deploy == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    outputs:
+      artifact-id: ${{ steps.upload.outputs.artifact-id }}
+      digest: ${{ steps.evidence.outputs.digest }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: santi020k/quality/actions/setup-pnpm@92057e0741feb659d2e6b7fc7adea1a91fbea2fb # v4.5.1
+        env:
+          PLAYWRIGHT_BROWSERS_PATH: ${{ runner.temp }}/ms-playwright
+        with:
+          cache-save: default-branch
+          node-version-file: .node-version
+          playwright-browsers: chromium webkit
+      - name: Install Tilde languages
+        run: pnpm exec tilde install
+      - name: Install actionlint
+        run: |
+          go install github.com/rhysd/actionlint/cmd/actionlint@v1.7.12
+          echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
+      - name: Verify the production build
+        uses: santi020k/quality@92057e0741feb659d2e6b7fc7adea1a91fbea2fb # v4.5.1
+        with:
+          version: v4.5.1
+          changed-only: "false"
+          report-level: warning
+          fail-level: warning
+          require-checks: "true"
+          no-cache: "true"
+      - name: Record the qualified build digest
+        id: evidence
+        run: pnpm exec quality deploy artifact create dist --require en/index.html
+      - name: Preserve the tested site for retries
+        id: upload
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: website-${{ github.sha }}-${{ github.run_attempt }}
+          path: dist/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 7
+
+  deploy:
+    name: Deploy react.santi020k.com
+    needs: [plan, build]
+    if: github.ref == 'refs/heads/main' && needs.plan.outputs.deploy == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: production
+      url: https://react.santi020k.com
+    permissions:
+      contents: read
+      deployments: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # Quality records the deployment against this revision and its history.
+          fetch-depth: 0
+          filter: blob:none
+          persist-credentials: false
+      - uses: santi020k/quality/actions/setup-pnpm@92057e0741feb659d2e6b7fc7adea1a91fbea2fb # v4.5.1
+        with:
+          install-filter: "@santi020k/react-js-colombia>wrangler"
+          install-ignore-scripts: "true"
+          cache-save: default-branch
+          node-version-file: .node-version
+      - name: Set up Quality
+        uses: santi020k/quality/actions/setup-quality@92057e0741feb659d2e6b7fc7adea1a91fbea2fb # v4.5.1
+      - name: Restore the qualified website
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          artifact-ids: ${{ needs.build.outputs.artifact-id }}
+          path: dist/
+          merge-multiple: true
+      - name: Verify contents, revision and workflow run
+        run: quality deploy artifact verify dist --require en/index.html
+        env:
+          QUALITY_ARTIFACT_DIGEST: ${{ needs.build.outputs.digest }}
+      # Runs the steps of the `web` target in quality.yml: writes release.json, deploys to
+      # Cloudflare Pages, checks that the public pages answer and serve this commit, and records
+      # the deployment for the next plan.
+      - name: Deploy to Cloudflare Pages and check the public pages
+        run: |
+          : "${CLOUDFLARE_ACCOUNT_ID:?Check the Doppler react-js-colombia/prd sync to the GitHub production environment}"
+          : "${CLOUDFLARE_API_TOKEN:?Check the Doppler react-js-colombia/prd sync to the GitHub production environment}"
+          quality deploy run --target web --skip-build --force --require-revision-check
+        env:
+          CLOUDFLARE_PAGES_PROJECT_NAME: ${{ vars.CLOUDFLARE_PAGES_PROJECT_NAME || 'react-js-colombia' }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
+
+  inspect:
+    name: Inspect live metadata
+    needs: deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      # The deployment is already recorded, so a failure here reports the live site and does not
+      # hold the next deployment back. Every page in the sitemap is checked, warnings included.
+      - name: Inspect the live social and search metadata
+        uses: santi020k/quality/actions/inspect-metadata@92057e0741feb659d2e6b7fc7adea1a91fbea2fb # v4.5.1
+        with:
+          urls: https://react.santi020k.com/
+          sitemap: true
+          # The OG version that package.json pins.
+          og-version: 2.0.1

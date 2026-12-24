@@ -1,0 +1,39 @@
+allowBuilds:
+  esbuild: true
+  workerd: true
+  sharp: true
+minimumReleaseAgeExclude:
+  - "@santi020k/pawl@1.1.0"
+  - "@santi020k/pawl-policy@1.1.0"
+  - "@santi020k/pawl-eslint@1.1.0"
+  - "@santi020k/astro-doctor@2.0.0"
+  - "@santi020k/eslint-plugin-astro-doctor@2.0.0"
+  - astro@7.5.2
+  - vite@8.4.4
+  - "@santi020k/quality-darwin-arm64@4.5.1"
+  - "@santi020k/quality-darwin-x64@4.5.1"
+  - "@santi020k/quality-linux-arm64-gnu@4.5.1"
+  - "@santi020k/quality-linux-x64-gnu@4.5.1"
+  - "@santi020k/quality-win32-x64@4.5.1"
+  - "@santi020k/quality@4.5.1"
+  - "@santi020k/commitprompt@2.1.0"
+overrides:
+  # Only @santi020k/site/verify runs here, and it never touches Lumen. Its next release allows Lumen 7.
+  "@santi020k/site>@santi020k/lumen-astro:peer": ">=6.0.0 <8.0.0"
+  esbuild: ^0.28.1
+  fflate@0.7: ^0.7.5
+  sharp: ^0.35.6
+  # Use patched matchers for Astro Doctor and the build tools.
+  "glob@>=9.0.0 <14.0.2": ^14.0.6
+  "minimatch@>=7.0.0 <11.0.1": ^11.0.9
+  # SVGO 4 and css-select 6 still request the vulnerable selector parser.
+  "css-what@>=7.0.0 <8.1.0": 8.1.0
+  # css-select 7 is the first release that accepts the patched domutils 4.
+  svgo>css-select: 7.0.0
+  "parse5@>=7 <8.1.1": 8.1.1
+  # Keep other transitive security fixes within their existing major/minor contracts.
+  fast-uri@3: ^3.1.8
+  js-yaml@4: ^4.3.2
+  brace-expansion@5: ^5.0.12
+  smol-toml@1: ^1.9.1
+  postcss-selector-parser@7: ^7.1.7

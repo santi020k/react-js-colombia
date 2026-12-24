@@ -1,0 +1,32 @@
+---
+/** A meetup as a small flag with one dot per person who signed up. The number sits beside it. */
+import { bands, crowdFlag } from '../lib/dots'
+
+interface Props {
+  people: number
+}
+
+const { people } = Astro.props
+const cell = 8
+const { columns, dots, rows } = crowdFlag(people)
+const radius = 2.75
+// Every dot of a band is one round-capped point of the same path, which keeps the markup small.
+const paths = bands.map(band => ({
+  band,
+  d: dots
+    .filter(dot => dot.band === band)
+    .map(({ column, row }) => `M${column * cell + cell / 2} ${row * cell + cell / 2}h0`)
+    .join('')
+}))
+---
+
+<svg
+  aria-hidden="true"
+  class="crowd-flag"
+  data-people={people}
+  height={rows * cell}
+  viewBox={`0 0 ${columns * cell} ${rows * cell}`}
+  width={columns * cell}
+>
+  {paths.map(({ band, d }) => d && <path class={`dots-${band}`} {d} stroke-linecap="round" stroke-width={radius * 2} />)}
+</svg>

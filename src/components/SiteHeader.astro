@@ -1,0 +1,31 @@
+---
+import LumenSiteHeader from '@santi020k/lumen-astro/components/SiteHeader'
+
+import { copy, homePath, type Locale } from '../content'
+
+import BrandMark from './BrandMark.astro'
+
+interface Props {
+  locale: Locale
+}
+
+const { locale } = Astro.props
+const t = copy[locale]
+const home = homePath(locale)
+const sections = Object.entries(t.sections).map(([id, label]) => ({ href: `${home}#${id}`, label }))
+---
+
+<LumenSiteHeader closeLabel={t.nav.close} collapse="sheet" menuLabel={t.nav.menu} navLabel={t.nav.label}>
+  <a aria-label={t.nav.home} class="brand" href={home} slot="brand">
+    <BrandMark />
+    <span>ReactJS Colombia</span>
+  </a>
+  {sections.map(({ href, label }) => <a {href}>{label}</a>)}
+  <a
+    class="language-link"
+    href={homePath(t.language.lang)}
+    hreflang={t.language.lang}
+    lang={t.language.lang}
+    slot="actions"
+  >{t.language.label}</a>
+</LumenSiteHeader>

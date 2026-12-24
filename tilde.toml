@@ -1,0 +1,57 @@
+languages = ["en", "es"]
+min-word-length = 4
+words = [
+    "alata",
+    "alzate",
+    "arango",
+    "aristizabal",
+    "arroyave",
+    "astorga",
+    "ayurá",
+    "buendia",
+    "castrillon",
+    "chirag",
+    "codility",
+    "commitprompt",
+    "coorganiza",
+    "domutils",
+    "eafit",
+    "galeano",
+    "globant",
+    "higuita",
+    "jeison",
+    "jhon",
+    "johnatan",
+    "jorman",
+    "lighthouseci",
+    "londoño",
+    "manrique",
+    "mantenible",
+    "medellín",
+    "multifacético",
+    "peláez",
+    "reactópolis",
+    "rhysd",
+    "santi",
+    "seedspace",
+    "signups",
+    "smol",
+    "toptal",
+    "triviño",
+    "wdth",
+    "workia",
+    "yeison",
+    "yulimar",
+    "yurley",
+]
+
+[files]
+exclude = [
+    # Tilde skips SVGs by default. Check their titles and descriptions.
+    "!*.svg",
+    "dist",
+    "pnpm-lock.yaml",
+    "public/og/manifest.json",
+    "src/data/shapes.json",
+]
+hidden = true

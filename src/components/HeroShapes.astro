@@ -1,0 +1,57 @@
+---
+/**
+ * The two pictures of the hero without JavaScript: the atom it opens with and "2027". The styles
+ * choose one, so visitors who ask for less motion get the finished year at once.
+ */
+import shapes from '../data/shapes.json'
+
+const { twenty, twentySeven } = shapes
+const row = { width: twenty.width + 70 + twentySeven.width, height: twenty.height }
+const stack = { width: twenty.width, height: twenty.height + 90 + twentySeven.height }
+const years = [
+  { ...row, name: 'row', second: `translate(${twenty.width + 70} 0)`, step: 24 },
+  { ...stack, name: 'stack', second: `translate(0 ${twenty.height + 90})`, step: 30 }
+]
+---
+
+{years.map(({ height, name, second, step, width }) => (
+  <svg aria-hidden="true" data-hero-year={name} preserveAspectRatio="none" viewBox={`0 0 ${width} ${height}`}>
+    <defs>
+      <pattern height={step * 1.732} id={`year-dots-${name}`} patternUnits="userSpaceOnUse" width={step}>
+        <g fill="#fff">
+          <circle cx={step / 2} cy={step * 0.433} r={step * 0.34} />
+          <circle cx="0" cy={step * 1.299} r={step * 0.34} />
+          <circle cx={step} cy={step * 1.299} r={step * 0.34} />
+        </g>
+      </pattern>
+      <mask id={`year-mask-${name}`}>
+        <g fill={`url(#year-dots-${name})`}>
+          <path d={twenty.path} />
+        </g>
+        <g transform={second}><path d={twentySeven.path} fill={`url(#year-dots-${name})`} /></g>
+      </mask>
+    </defs>
+    <g mask={`url(#year-mask-${name})`}>
+      <rect class="flag-yellow" height={height / 2} width={width} />
+      <rect class="flag-blue" height={height / 4} width={width} y={height / 2} />
+      <rect class="flag-red" height={height / 4} width={width} y={height * 0.75} />
+    </g>
+  </svg>
+))}
+<svg aria-hidden="true" data-hero-atom viewBox="0 0 500 500">
+  <defs>
+    <linearGradient gradientTransform="rotate(90)" id="atom-flag">
+      <stop class="stop-yellow" offset="50%" /><stop class="stop-blue" offset="50%" />
+      <stop class="stop-blue" offset="75%" /><stop class="stop-red" offset="75%" />
+    </linearGradient>
+    <mask id="atom-mask">
+      <g fill="none" stroke="#fff" stroke-dasharray="0 8" stroke-linecap="round" stroke-width="5">
+        {[0, 60, -60].flatMap(tilt => [-9, 0, 9].map(offset => (
+          <ellipse cx="250" cy="250" rx={68 + offset} ry={235 + offset} transform={`rotate(${tilt} 250 250)`} />
+        )))}
+        {[6, 15, 24, 33, 42].map(radius => <circle cx="250" cy="250" r={radius} />)}
+      </g>
+    </mask>
+  </defs>
+  <rect fill="url(#atom-flag)" height="500" mask="url(#atom-mask)" width="500" />
+</svg>

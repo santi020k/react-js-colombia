@@ -1,0 +1,21 @@
+---
+import ButtonLink from '@santi020k/lumen-astro/components/ButtonLink'
+
+import { copy, homePath } from '../content'
+import Layout from '../layouts/BaseLayout.astro'
+
+const es = copy.es.notFound
+const en = copy.en.notFound
+---
+
+<Layout locale="es" notFound>
+  <section class="not-found shell">
+    <h1>{es.title}</h1>
+    <p>{es.lead}</p>
+    <p lang="en">{en.title}. {en.lead}</p>
+    <div class="join-actions">
+      <ButtonLink href={homePath('es')}>{es.home}</ButtonLink>
+      <ButtonLink href={homePath('en')} lang="en" variant="outline">{en.home}</ButtonLink>
+    </div>
+  </section>
+</Layout>

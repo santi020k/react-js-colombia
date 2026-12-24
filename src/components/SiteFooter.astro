@@ -1,0 +1,29 @@
+---
+import LumenSiteFooter from '@santi020k/lumen-astro/components/SiteFooter'
+
+import { copy, type Locale } from '../content'
+import { siteConfig } from '../site.config'
+
+import BrandMark from './BrandMark.astro'
+import ExternalLink from './ExternalLink.astro'
+
+interface Props {
+  locale: Locale
+}
+
+const { locale } = Astro.props
+const t = copy[locale].footer
+const { instagram, lumen, meetup, santiago } = siteConfig.links
+---
+
+<LumenSiteFooter navLabel={t.label}>
+  <span class="brand" slot="brand"><BrandMark size={28} /><span>ReactJS Colombia</span></span>
+  <p slot="colophon">
+    {t.made} <ExternalLink href={santiago} {locale}>Santiago Molina</ExternalLink>, {t.with}{' '}
+    <ExternalLink href={lumen} {locale}>Lumen</ExternalLink>.
+  </p>
+  <span class="footer-social" slot="legal">
+    <ExternalLink href={meetup} {locale}>Meetup</ExternalLink>
+    <ExternalLink href={instagram} {locale}>Instagram</ExternalLink>
+  </span>
+</LumenSiteFooter>

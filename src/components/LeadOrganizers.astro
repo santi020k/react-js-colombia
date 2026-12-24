@@ -1,0 +1,41 @@
+---
+import { Image } from 'astro:assets'
+/**
+ * The two main organizers. The community's posters show people in circles and join two communities
+ * as overlapping logos, so the portraits do both, inside the flag ring of the logo.
+ */
+import type { ImageMetadata } from 'astro'
+
+import AndresDuque from '../assets/people/andres-duque.webp'
+import SantiagoMolina from '../assets/people/santiago-molina.webp'
+import { copy, type Locale } from '../content'
+import { leadOrganizers } from '../data/meetups'
+
+import ExternalLink from './ExternalLink.astro'
+
+interface Props {
+  locale: Locale
+}
+
+const { locale } = Astro.props
+const t = copy[locale].people
+const photos: Record<(typeof leadOrganizers)[number]['name'], ImageMetadata> = {
+  'Andres Duque': AndresDuque,
+  'Santiago Molina': SantiagoMolina
+}
+---
+
+<ul class="leads">
+  {leadOrganizers.map(({ name, url }) => (
+    <li class="lead">
+      <div class="lead-photo">
+        <Image alt={t.photos[name]} sizes="(min-width: 75rem) 21rem, (min-width: 44rem) 19rem, 16rem" src={photos[name]} widths={[256, 384, 524]} />
+      </div>
+      <div class="lead-copy">
+        <h4>{name}</h4>
+        <p>{t.about[name]}</p>
+        <ExternalLink href={url} {locale}>{new URL(url).hostname.replace(/^www\./u, '')}</ExternalLink>
+      </div>
+    </li>
+  ))}
+</ul>

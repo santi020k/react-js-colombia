@@ -1,0 +1,42 @@
+{
+  "generatorVersion": "2.0.1",
+  "routes": {
+    "/": {
+      "alt": "Puntos amarillos, azules y rojos que forman 2027 sobre «La próxima comunidad todavía no tiene nombre»",
+      "images": [
+        {
+          "format": "png",
+          "height": 630,
+          "output": "home.png",
+          "primary": true,
+          "url": "/og/home.png?v=3df13a7561f2",
+          "version": "3df13a7561f2",
+          "width": 1200
+        }
+      ],
+      "pathname": "/",
+      "schemaTypes": [
+        "Organization"
+      ]
+    },
+    "/en/": {
+      "alt": "Yellow, blue and red dots forming 2027 above “The next community doesn’t have a name yet”",
+      "images": [
+        {
+          "format": "png",
+          "height": 630,
+          "output": "home-en.png",
+          "primary": true,
+          "url": "/og/home-en.png?v=31b12f8d3632",
+          "version": "31b12f8d3632",
+          "width": 1200
+        }
+      ],
+      "pathname": "/en/",
+      "schemaTypes": [
+        "Organization"
+      ]
+    }
+  },
+  "version": 1
+}

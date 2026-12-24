@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 960" width="960" height="960">
+  <title>Faint dots</title>
+  <g fill="#161d26">
+    <circle cx="14" cy="403" r="6.2" opacity="0.95"/>
+    <circle cx="818" cy="665" r="4.1" opacity="0.77"/>
+    <circle cx="635" cy="290" r="7.9" opacity="0.68"/>
+    <circle cx="581" cy="863" r="5.0" opacity="0.85"/>
+    <circle cx="432" cy="192" r="7.8" opacity="0.83"/>
+    <circle cx="820" cy="822" r="4.6" opacity="0.47"/>
+    <circle cx="23" cy="672" r="5.0" opacity="0.35"/>
+    <circle cx="783" cy="222" r="6.3" opacity="0.88"/>
+    <circle cx="431" cy="640" r="6.8" opacity="0.67"/>
+    <circle cx="406" cy="524" r="6.9" opacity="0.73"/>
+    <circle cx="902" cy="854" r="5.1" opacity="0.35"/>
+    <circle cx="87" cy="333" r="7.6" opacity="0.62"/>
+    <circle cx="175" cy="142" r="4.7" opacity="0.56"/>
+    <circle cx="623" cy="326" r="6.2" opacity="0.72"/>
+    <circle cx="500" cy="113" r="5.1" opacity="0.54"/>
+    <circle cx="627" cy="810" r="7.6" opacity="0.58"/>
+    <circle cx="616" cy="881" r="3.1" opacity="0.99"/>
+    <circle cx="196" cy="729" r="6.9" opacity="0.40"/>
+    <circle cx="447" cy="290" r="7.0" opacity="0.37"/>
+    <circle cx="502" cy="249" r="5.1" opacity="0.93"/>
+    <circle cx="551" cy="353" r="3.7" opacity="0.91"/>
+    <circle cx="946" cy="99" r="3.3" opacity="0.98"/>
+    <circle cx="121" cy="331" r="4.8" opacity="1.00"/>
+    <circle cx="686" cy="844" r="3.0" opacity="0.87"/>
+    <circle cx="931" cy="159" r="5.3" opacity="0.76"/>
+    <circle cx="941" cy="829" r="7.3" opacity="0.91"/>
+    <circle cx="860" cy="922" r="7.2" opacity="0.65"/>
+    <circle cx="402" cy="153" r="4.2" opacity="0.93"/>
+    <circle cx="148" cy="510" r="5.9" opacity="0.60"/>
+    <circle cx="351" cy="134" r="3.4" opacity="0.85"/>
+    <circle cx="671" cy="437" r="4.9" opacity="0.50"/>
+    <circle cx="675" cy="246" r="3.3" opacity="0.97"/>
+    <circle cx="872" cy="686" r="3.2" opacity="0.40"/>
+  </g>
+</svg>

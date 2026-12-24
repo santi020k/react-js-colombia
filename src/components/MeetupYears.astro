@@ -1,0 +1,50 @@
+---
+/** Meetups grouped by year, each with its talks and a flag of the people who signed up. */
+import Icon from '@santi020k/lumen-astro/components/Icon'
+import VisuallyHidden from '@santi020k/lumen-astro/components/VisuallyHidden'
+
+import { copy, formatDay, type Locale } from '../content'
+import { type meetupsByYear, meetupUrl } from '../data/meetups'
+
+import CrowdFlag from './CrowdFlag.astro'
+import ExternalLink from './ExternalLink.astro'
+
+interface Props {
+  locale: Locale
+  years: ReturnType<typeof meetupsByYear>
+}
+
+const { locale, years } = Astro.props
+const t = copy[locale].talks
+---
+
+{years.map(({ items, year }) => (
+  <section aria-labelledby={`year-${year}`} class="year">
+    <h3 id={`year-${year}`}>{year}</h3>
+    <ol>
+      {items.map(meetup => (
+        <li class="meetup" id={`meetup-${meetup.id}`} tabindex="-1">
+          <div class="meetup-when">
+            <ExternalLink href={meetupUrl(meetup.id)} {locale}><time datetime={meetup.date}>{formatDay(meetup.date, locale)}</time><VisuallyHidden> {t.onMeetup}</VisuallyHidden></ExternalLink>
+            <span>{meetup.place}{meetup.partner && `, ${t.with} ${meetup.partner}`}</span>
+          </div>
+          <ul class="talks">
+            {meetup.talks.map(talk => (
+              <li>
+                <span class="talk-title" lang={talk.lang ?? 'es'}>{talk.title}</span>
+                {talk.speakers && <span class="talk-speakers">{talk.speakers.join(', ')}</span>}
+              </li>
+            ))}
+            {meetup.video && (
+              <li><ExternalLink class="video-link" href={meetup.video} {locale}><Icon name="play" size="sm" />{t.video}</ExternalLink></li>
+            )}
+          </ul>
+          <div class="meetup-crowd">
+            <CrowdFlag people={meetup.signups} />
+            <span>{meetup.signups} {t.signups}</span>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </section>
+))}

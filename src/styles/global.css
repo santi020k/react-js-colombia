@@ -1,0 +1,213 @@
+@import "@fontsource-variable/archivo/standard.css";
+@import "@fontsource/alata/latin.css";
+@import "@fontsource/alata/latin-ext.css";
+
+/* The community's Instagram posters: a near-black ground with faint dots, the Colombian flag,
+   Archivo at its widest and heaviest for titles, and Alata for everything around them. The site
+   is dark in both color schemes, as the posters are. */
+:root[data-theme="dark"] {
+  --flag-yellow: #ffde2e;
+  --flag-blue: #1f7bea;
+  --flag-red: #ee3a57;
+  --canvas: 213 29% 6%;
+  --surface: 215 25% 9%;
+  --surface-muted: 216 24% 12%;
+  --surface-strong: 215 21% 17%;
+  --line: 214 20% 23%;
+  --ink: 223 47% 97%;
+  --ink-soft: 222 24% 82%;
+  --ink-muted: 219 16% 67%;
+  --brand: 51 100% 59%;
+  --brand-solid: 51 100% 59%;
+  --brand-soft: 51 40% 14%;
+  --on-brand: 213 60% 8%;
+  --accent: 51 100% 59%;
+  --ui-font: "Alata", ui-sans-serif, system-ui, sans-serif;
+  --ui-font-heading: "Archivo Variable", "Archivo", ui-sans-serif, system-ui, sans-serif;
+  --ui-radius: 0.5rem;
+  --gutter: clamp(1.25rem, 5vw, 4rem);
+  --header: 4.5rem;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-padding-top: calc(var(--header) + 1rem);
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: hsl(var(--canvas));
+  /* The posters' backdrop: a few out-of-reach dots behind everything. */
+  background-image: url("/dust.svg");
+  background-size: 60rem;
+  color: hsl(var(--ink-soft));
+  font-family: var(--ui-font);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+main:focus {
+  outline: none;
+}
+
+h1,
+h2,
+h3,
+p,
+ol,
+ul,
+dl,
+dd {
+  margin: 0;
+}
+
+ol,
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+h1,
+h2,
+h3 {
+  color: hsl(var(--ink));
+  font-family: var(--ui-font-heading);
+  font-stretch: 125%;
+  font-weight: 850;
+  line-height: 1.04;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(2.0625rem, 1.05rem + 4.3vw, 4.25rem);
+}
+
+h2 {
+  font-size: clamp(1.75rem, 1.1rem + 2.7vw, 3.25rem);
+}
+
+:focus-visible {
+  outline: 3px solid var(--flag-yellow);
+  outline-offset: 3px;
+}
+
+.shell {
+  width: min(82rem, 100%);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* ─── Header and footer ───────────────────────────────────────────────────── */
+.ui-site-header {
+  --ui-site-header-height: var(--header);
+  --ui-site-header-max-width: 82rem;
+  --ui-site-header-padding-inline: var(--gutter);
+  border-bottom: 0;
+  background: hsl(var(--canvas) / 0.92);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  color: hsl(var(--ink));
+  font-family: var(--ui-font-heading);
+  font-size: 1rem;
+  font-stretch: 125%;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.brand-mark {
+  display: block;
+  flex: none;
+}
+
+.language-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: hsl(var(--ink));
+  text-underline-offset: 0.3em;
+}
+
+/* The smallest phones fit the name beside the menu button. */
+@container ui-site-header (width < 22rem) {
+  .brand {
+    font-size: 0.875rem;
+  }
+}
+
+/* Just above the phone menu, tighter links keep the header on one line. */
+@container ui-site-header (40rem <= width < 46rem) {
+  .brand {
+    font-size: 0.875rem;
+  }
+  .ui-site-header__panel {
+    column-gap: 0.375rem;
+  }
+  .ui-site-header__nav a {
+    padding-inline: 0.3125rem;
+  }
+}
+
+/* In the phone menu, the language starts on the same edge as the sections above it. */
+@container ui-site-header (width < 40rem) {
+  .language-link {
+    padding-inline: 0.75rem;
+  }
+}
+
+.ui-site-footer a {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.footer-social {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.ui-site-footer {
+  --ui-site-footer-max-width: 82rem;
+  --ui-site-footer-padding-inline: var(--gutter);
+  background: transparent;
+}
+
+/* ─── Calls to action ─────────────────────────────────────────────────────── */
+.join-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.join-actions .ui-button {
+  min-height: 3.125rem;
+  padding-inline: 1.5rem;
+  font-family: var(--ui-font-heading);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+/* ─── The 404 ─────────────────────────────────────────────────────────────── */
+.not-found {
+  display: grid;
+  align-content: center;
+  gap: 1.25rem;
+  min-height: 70svh;
+  padding-block: 4rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}

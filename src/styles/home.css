@@ -1,0 +1,566 @@
+/* ─── The hero: the next poster, with its name still blank ────────────────── */
+.hero {
+  position: relative;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: clamp(1.75rem, 4.5svh, 3rem);
+  min-height: calc(100svh - var(--header));
+  padding: 1.5rem var(--gutter) 2.5rem;
+  overflow: clip;
+  text-align: center;
+}
+
+.hero > canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* The year as two lines on a phone and one on wider screens. The ratios match shapes.json. */
+.hero-stage {
+  position: relative;
+  width: min(15.5rem, 40svh);
+  aspect-ratio: 1530 / 1514;
+}
+
+.hero-stage > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.hero-stage > [data-hero-atom] {
+  display: none;
+  inset: -9%;
+  width: 118%;
+  height: 118%;
+}
+
+.hero-stage > [data-hero-year="row"] {
+  display: none;
+}
+
+.flag-yellow {
+  fill: var(--flag-yellow);
+}
+.flag-blue {
+  fill: var(--flag-blue);
+}
+.flag-red {
+  fill: var(--flag-red);
+}
+.stop-yellow {
+  stop-color: var(--flag-yellow);
+}
+.stop-blue {
+  stop-color: var(--flag-blue);
+}
+.stop-red {
+  stop-color: var(--flag-red);
+}
+
+.hero-copy {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 1.25rem;
+}
+
+.hero h1 {
+  max-width: 19em;
+}
+
+.hero-lead {
+  max-width: 41rem;
+  font-size: clamp(1.0625rem, 0.95rem + 0.45vw, 1.25rem);
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+.hero .join-actions {
+  justify-content: center;
+  margin-top: 0.5rem;
+}
+
+.hero-note {
+  color: hsl(var(--ink-muted));
+  font-size: 0.9375rem;
+}
+
+@media (min-width: 44rem) {
+  .hero-stage {
+    width: min(62rem, 84vw, 132svh);
+    aspect-ratio: 3105 / 712;
+  }
+  .hero-stage > [data-hero-year="stack"] {
+    display: none;
+  }
+  .hero-stage > [data-hero-year="row"] {
+    display: block;
+  }
+}
+
+/* With scripts and motion, the page opens on the atom and the canvas takes it from there. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .hero-stage > [data-hero-atom] {
+    display: block;
+  }
+  .hero-stage > [data-hero-year] {
+    display: none;
+  }
+  .hero[data-hero-state] .hero-stage > svg {
+    display: none;
+  }
+}
+
+/* ─── Sections ────────────────────────────────────────────────────────────── */
+.section {
+  padding-block: clamp(4.5rem, 10vw, 8.5rem);
+}
+
+.section-copy {
+  display: grid;
+  gap: 1.25rem;
+  max-width: 46rem;
+}
+
+.section-copy p,
+.close p {
+  max-width: 38rem;
+  font-size: 1.1875rem;
+  text-wrap: pretty;
+}
+
+/* ─── Why: the topics that did not fit the name ───────────────────────────── */
+.topics {
+  display: grid;
+  margin-block: clamp(2.5rem, 5vw, 4rem);
+}
+
+.topics a {
+  display: grid;
+  grid-template-columns: clamp(3.75rem, 14vw, 11rem) minmax(0, 1fr);
+  align-items: baseline;
+  padding-block: 0.375rem;
+  color: hsl(var(--ink));
+  text-decoration: none;
+}
+
+.topic-year {
+  color: hsl(var(--ink-muted));
+  font-size: clamp(1rem, 0.9rem + 0.5vw, 1.375rem);
+  font-variant-numeric: tabular-nums;
+}
+
+.topic-name {
+  font-family: var(--ui-font-heading);
+  font-size: clamp(1.75rem, 0.6rem + 5vw, 5rem);
+  font-stretch: 125%;
+  font-weight: 850;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+}
+
+.why-close {
+  max-width: 34rem;
+  color: hsl(var(--ink));
+  font-size: clamp(1.25rem, 1.1rem + 0.7vw, 1.625rem);
+  line-height: 1.4;
+  text-wrap: balance;
+}
+
+/* ─── Next: what is known so far ──────────────────────────────────────────── */
+.next {
+  background: hsl(var(--surface));
+}
+
+.next-inner {
+  display: grid;
+  gap: clamp(2rem, 5vw, 3.5rem);
+}
+
+.fact {
+  display: grid;
+  gap: 0.375rem;
+  padding-block: 1.375rem;
+  border-top: 1px solid hsl(var(--line));
+}
+
+.fact dt {
+  color: hsl(var(--ink));
+  font-family: var(--ui-font-heading);
+  font-size: 1.125rem;
+  font-weight: 750;
+}
+
+.fact dd {
+  font-size: 1.1875rem;
+  text-wrap: pretty;
+}
+
+/* A sign as wide as the column with only its cursor lit: nobody has written the name yet. */
+.blank-name {
+  --dot: 0.5rem;
+  display: block;
+  width: round(down, 100%, var(--dot));
+  height: calc(var(--dot) * 7);
+  margin-top: 1rem;
+  background:
+    radial-gradient(circle, var(--flag-yellow) 0.1875rem, transparent 0.21875rem) 0 0 / var(--dot) var(--dot),
+    radial-gradient(circle, hsl(var(--ink-muted) / 0.35) 0.1875rem, transparent 0.21875rem) 0 0 / var(--dot) var(--dot);
+  background-clip: content-box, border-box;
+  background-origin: border-box;
+  padding-right: calc(round(down, 100%, var(--dot)) - var(--dot) * 4);
+}
+
+/* ─── Featured talks ──────────────────────────────────────────────────────── */
+.year {
+  margin-top: clamp(3rem, 6vw, 4.5rem);
+}
+
+.year > h3 {
+  margin-bottom: 1rem;
+  font-size: clamp(2.25rem, 1.8rem + 1.1vw, 2.75rem);
+}
+
+.meetup {
+  display: grid;
+  gap: 0.875rem 2rem;
+  padding-block: 1.375rem;
+  border-top: 1px solid hsl(var(--line));
+}
+
+.meetup:target {
+  outline: 2px solid var(--flag-yellow);
+  outline-offset: 0.75rem;
+}
+
+.meetup-when {
+  display: grid;
+  gap: 0.125rem;
+  align-content: start;
+  color: hsl(var(--ink-muted));
+  font-size: 0.9375rem;
+}
+
+.meetup-when a {
+  justify-self: start;
+  color: hsl(var(--ink));
+  font-size: 1.0625rem;
+}
+
+.talks {
+  display: grid;
+  gap: 0.75rem;
+  align-content: start;
+}
+
+.talk-title {
+  display: block;
+  color: hsl(var(--ink));
+  font-family: var(--ui-font-heading);
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.3;
+  text-wrap: pretty;
+}
+
+.talk-speakers {
+  font-size: 1rem;
+}
+
+.video-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.meetup-crowd {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem 0.875rem;
+  align-items: center;
+  align-content: start;
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.crowd-flag {
+  max-width: 100%;
+  height: auto;
+}
+
+.dots-yellow {
+  stroke: var(--flag-yellow);
+}
+.dots-blue {
+  stroke: var(--flag-blue);
+}
+.dots-red {
+  stroke: var(--flag-red);
+}
+
+/* The first years unfold in line with the list above them, without Lumen's frame. */
+.older {
+  --ui-disclosure-inset: 0rem;
+  margin-top: clamp(3rem, 6vw, 4.5rem);
+  border-width: 1px 0;
+  border-color: hsl(var(--line));
+  border-radius: 0;
+  background: transparent;
+}
+
+.older > summary {
+  display: flex;
+  align-items: center;
+  min-height: 4.5rem;
+  font-family: var(--ui-font-heading);
+  font-size: clamp(1.1875rem, 1rem + 0.85vw, 1.75rem);
+  font-weight: 700;
+}
+
+.older > summary:hover {
+  background: transparent;
+  text-decoration: underline;
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.2em;
+}
+
+/* The circle and the sign inside it, both centered on the taller row. */
+.older > summary::before,
+.older > summary::after {
+  inset-block: 0;
+  margin-block: auto;
+}
+
+.older > .year:first-of-type {
+  margin-top: 1rem;
+}
+
+/* ─── People: set like the credits of a film ──────────────────────────────── */
+.people {
+  text-align: center;
+}
+
+.credits {
+  margin-top: clamp(3rem, 6vw, 5rem);
+}
+
+.credits h3 {
+  margin-bottom: 0.75rem;
+  color: hsl(var(--ink-muted));
+  font-family: var(--ui-font);
+  font-size: 1.0625rem;
+  font-stretch: 100%;
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: 0;
+}
+
+.names {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25rem 0;
+  max-width: 62rem;
+  margin-inline: auto;
+  color: hsl(var(--ink));
+  font-family: var(--ui-font-heading);
+  font-size: clamp(1.1875rem, 1rem + 0.85vw, 1.75rem);
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.names li:not(:last-child)::after {
+  margin-inline-end: 0.35em;
+  content: ",";
+}
+
+.leads {
+  display: grid;
+  gap: 3rem;
+  margin-top: 1.75rem;
+}
+
+.lead {
+  --photo: 16rem;
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 1.5rem;
+}
+
+/* The ring is the flag, as in the logo: half yellow, a quarter blue and a quarter red. The dark
+   line outside it separates the two portraits where they overlap. */
+.lead-photo {
+  width: var(--photo);
+  padding: 0.5rem;
+  border-radius: 50%;
+  background: linear-gradient(var(--flag-yellow) 50%, var(--flag-blue) 50% 75%, var(--flag-red) 75%);
+  box-shadow: 0 0 0 0.5rem hsl(var(--canvas));
+}
+
+.lead-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  border: 0.25rem solid hsl(var(--canvas));
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.lead-copy {
+  display: grid;
+  gap: 0.625rem;
+  justify-items: center;
+  max-width: 19rem;
+}
+
+.lead h4 {
+  margin: 0;
+  color: hsl(var(--ink));
+  font-family: var(--ui-font-heading);
+  font-size: 1.75rem;
+  font-stretch: 125%;
+  font-weight: 850;
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+}
+
+.lead p {
+  text-wrap: balance;
+}
+
+.lead a {
+  color: hsl(var(--ink));
+}
+
+/* ─── The last word ───────────────────────────────────────────────────────── */
+.close {
+  display: grid;
+  justify-items: center;
+  gap: 1.25rem;
+  text-align: center;
+}
+
+.close h2 {
+  font-size: clamp(2.25rem, 0.8rem + 6.4vw, 6rem);
+}
+
+.close .join-actions {
+  justify-content: center;
+  margin-top: 0.75rem;
+}
+
+/* From here up the two portraits sit side by side and overlap, the first one on top. */
+@media (min-width: 44rem) {
+  .leads {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0;
+  }
+  .lead {
+    --photo: 19rem;
+  }
+  .lead-photo {
+    position: relative;
+  }
+  .lead:nth-child(odd) .lead-photo {
+    z-index: 1;
+    justify-self: end;
+    margin-inline-end: -1rem;
+  }
+  .lead:nth-child(even) .lead-photo {
+    justify-self: start;
+    margin-inline-start: -1rem;
+  }
+}
+
+@media (min-width: 60rem) {
+  .next-inner {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  }
+  .next h2 {
+    position: sticky;
+    top: calc(var(--header) + 2rem);
+    align-self: start;
+  }
+  .fact {
+    grid-template-columns: 9rem minmax(0, 1fr);
+    align-items: baseline;
+  }
+  .fact:first-child {
+    border-top: 0;
+    padding-top: 0;
+  }
+  .year {
+    display: grid;
+    grid-template-columns: 11rem minmax(0, 1fr);
+    align-items: start;
+  }
+  .year > h3 {
+    position: sticky;
+    top: calc(var(--header) + 1.5rem);
+    margin: 1rem 0 0;
+  }
+  .meetup {
+    grid-template-columns: 12rem minmax(0, 1fr) 19rem;
+  }
+  .meetup-crowd {
+    display: grid;
+    gap: 0.5rem;
+    align-items: start;
+  }
+}
+
+@media (min-width: 75rem) {
+  /* The portraits meet in the middle and each text stands on the outside. */
+  .lead {
+    --photo: clamp(18rem, 23.4vw, 21rem);
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    align-content: center;
+    gap: 2.25rem;
+  }
+  .lead:nth-child(even) {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .lead:nth-child(odd) .lead-photo {
+    order: 1;
+  }
+  .lead:nth-child(odd) .lead-copy {
+    justify-items: end;
+    justify-self: end;
+    text-align: end;
+  }
+  .lead:nth-child(even) .lead-copy {
+    justify-items: start;
+    justify-self: start;
+    text-align: start;
+  }
+  .lead h4 {
+    width: min-content;
+    font-size: 2.25rem;
+  }
+}
+
+@media (max-width: 43.99rem) {
+  .hero {
+    gap: 1.5rem;
+    padding-block: 1rem 2rem;
+  }
+  .hero-copy {
+    gap: 1rem;
+  }
+  .join-actions {
+    width: 100%;
+  }
+  .join-actions > * {
+    flex: 1 1 14rem;
+  }
+}

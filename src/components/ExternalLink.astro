@@ -1,0 +1,17 @@
+---
+/** A Lumen link to another site. It opens a new tab and says so to screen readers. */
+import Link from '@santi020k/lumen-astro/components/Link'
+import VisuallyHidden from '@santi020k/lumen-astro/components/VisuallyHidden'
+
+import { copy, type Locale } from '../content'
+
+interface Props {
+  href: string
+  locale: Locale
+  class?: string
+}
+
+const { class: className, href, locale } = Astro.props
+---
+
+<Link {href} newTab {...(className && { class: className })}><slot /><VisuallyHidden> {copy[locale].newTab}</VisuallyHidden></Link>

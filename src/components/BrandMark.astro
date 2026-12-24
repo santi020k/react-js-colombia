@@ -1,0 +1,28 @@
+---
+/** The community's atom over the flag, redrawn in vectors from its Instagram picture. */
+interface Props {
+  size?: number
+}
+
+const { size = 36 } = Astro.props
+---
+
+<svg aria-hidden="true" class="brand-mark" height={size} viewBox="0 0 700 700" width={size}>
+  <circle cx="350" cy="350" fill="#ffde2e" r="350" />
+  <path d="M0 348A350 350 0 0 0 62.8 550H637.2A350 350 0 0 0 700 348Z" fill="#0466d6" />
+  <path d="M62.8 550A350 350 0 0 0 637.2 550Z" fill="#e32d4a" />
+  <g fill="none" stroke="#06192b" stroke-width="30">
+    <ellipse cx="350" cy="348" rx="66" ry="266" />
+    <ellipse cx="350" cy="348" rx="66" ry="266" transform="rotate(60 350 348)" />
+    <ellipse cx="350" cy="348" rx="66" ry="266" transform="rotate(-60 350 348)" />
+  </g>
+  <g fill="#fff">
+    <circle cx="167" cy="229" r="22" /><circle cx="533" cy="229" r="22" />
+    <circle cx="167" cy="468" r="22" /><circle cx="533" cy="468" r="22" />
+    <circle cx="228" cy="265" r="18" /><circle cx="471" cy="265" r="18" />
+    <circle cx="229" cy="428" r="18" /><circle cx="470" cy="428" r="18" />
+    <circle cx="350" cy="346" r="67" />
+  </g>
+  <circle cx="350" cy="346" r="49" fill="#12a9fb" />
+  <ellipse cx="341" cy="322" fill="#fff" rx="11" ry="9" transform="rotate(-28 341 322)" />
+</svg>

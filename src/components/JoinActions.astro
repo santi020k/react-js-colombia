@@ -1,0 +1,21 @@
+---
+/** The two places where the news will land, as the poster's calls to action. */
+import ButtonLink from '@santi020k/lumen-astro/components/ButtonLink'
+import VisuallyHidden from '@santi020k/lumen-astro/components/VisuallyHidden'
+
+import { copy, type Locale } from '../content'
+import { siteConfig } from '../site.config'
+
+interface Props {
+  locale: Locale
+}
+
+const { locale } = Astro.props
+const t = copy[locale]
+const { instagram, meetup } = siteConfig.links
+---
+
+<div class="join-actions">
+  <ButtonLink href={meetup} newTab>{t.hero.meetup}<VisuallyHidden> {t.newTab}</VisuallyHidden></ButtonLink>
+  <ButtonLink href={instagram} newTab variant="outline">{t.hero.instagram}<VisuallyHidden> {t.newTab}</VisuallyHidden></ButtonLink>
+</div>

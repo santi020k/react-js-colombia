@@ -1,0 +1,78 @@
+---
+import '../styles/global.css'
+
+import alata from '@fontsource/alata/files/alata-latin-400-normal.woff2?url'
+import archivo from '@fontsource-variable/archivo/files/archivo-latin-standard-normal.woff2?url'
+import SkipLink from '@santi020k/lumen-astro/components/SkipLink'
+import MetadataHead from '@santi020k/og/astro/head'
+import { defineSite } from '@santi020k/og/site'
+
+import manifest from '../../public/og/manifest.json'
+import SiteFooter from '../components/SiteFooter.astro'
+import SiteHeader from '../components/SiteHeader.astro'
+import { copy, homePath, type Locale, locales } from '../content'
+import { siteConfig } from '../site.config'
+
+interface Props {
+  locale: Locale
+  notFound?: boolean
+}
+
+const { locale, notFound = false } = Astro.props
+const t = copy[locale]
+const absolute = (path: string) => new URL(path, siteConfig.url).href
+const home = homePath(locale)
+const image = Object.values(manifest.routes)
+  .find(route => route.pathname === home)
+  ?.images.find(candidate => candidate.primary)
+if (!image) throw new Error(`Missing the social image for ${home}. Run pnpm run generate:og.`)
+
+const site = defineSite({ siteName: siteConfig.name, siteUrl: siteConfig.url })
+const page = site.page({
+  alternateLocales: [locale === 'es' ? 'en_US' : 'es_CO'],
+  description: notFound ? t.notFound.lead : t.meta.description,
+  image: { alt: t.meta.imageAlt, url: absolute(image.url) },
+  locale: locale === 'es' ? 'es_CO' : 'en_US',
+  pathname: notFound ? '/404.html' : home,
+  robots: { index: !notFound, follow: true },
+  title: notFound ? `${t.notFound.title} | ${siteConfig.name}` : t.meta.title
+})
+const organization = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  foundingDate: '2017',
+  location: { '@type': 'Place', name: 'Medellín, Colombia' },
+  logo: absolute('/apple-touch-icon.png'),
+  name: siteConfig.name,
+  sameAs: [siteConfig.links.meetup, siteConfig.links.instagram],
+  url: siteConfig.url
+}
+---
+
+<!doctype html>
+<html lang={locale} data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <meta content="#0b0f14" name="theme-color" />
+    <MetadataHead {page} site={site.options} />
+    {!notFound && (
+      <>
+        {locales.map(item => <link href={absolute(homePath(item))} hreflang={item} rel="alternate" />)}
+        <link href={absolute(homePath('es'))} hreflang="x-default" rel="alternate" />
+      </>
+    )}
+    <link as="font" crossorigin href={archivo} rel="preload" type="font/woff2" />
+    <link as="font" crossorigin href={alata} rel="preload" type="font/woff2" />
+    <link href="/favicon.svg" rel="icon" type="image/svg+xml" />
+    <link href="/apple-touch-icon.png" rel="apple-touch-icon" />
+    <link href="/site.webmanifest" rel="manifest" />
+    <script is:inline set:html={JSON.stringify(organization)} type="application/ld+json" />
+  </head>
+  <body>
+    <SkipLink href="#main-content">{t.skip}</SkipLink>
+    <SiteHeader {locale} />
+    <main id="main-content" tabindex="-1"><slot /></main>
+    <SiteFooter {locale} />
+  </body>
+</html>

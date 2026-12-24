@@ -1,0 +1,115 @@
+name: CI
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, edited, ready_for_review]
+  push:
+    branches:
+      - main
+      - "release/**"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  # Review bots edit the description while checks run. Let those checks finish, because
+  # a cancelled run leaves a failed gate on the commit.
+  cancel-in-progress: ${{ github.event.action != 'edited' }}
+
+jobs:
+  web:
+    name: Repository verification
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up pnpm workspace
+        uses: santi020k/quality/actions/setup-pnpm@92057e0741feb659d2e6b7fc7adea1a91fbea2fb # v4.5.1
+        env:
+          PLAYWRIGHT_BROWSERS_PATH: ${{ runner.temp }}/ms-playwright
+        with:
+          cache-save: default-branch
+          node-version-file: ".node-version"
+          playwright-browsers: chromium webkit
+          quality-cache: "true"
+          quality-cache-path: ${{ runner.temp }}/quality-cache
+          quality-cache-key: react-js-colombia-ci
+          quality-cache-save: default-branch
+
+      - name: Validate pull request title
+        if: github.event_name == 'pull_request'
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+        # `--message=` keeps a title that starts with "-" from being read as an option.
+        run: pnpm exec quality commit check --message="$PR_TITLE"
+
+      - name: Install Tilde languages
+        run: pnpm exec tilde install
+
+      - name: Install actionlint
+        run: |
+          go install github.com/rhysd/actionlint/cmd/actionlint@v1.7.12
+          echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
+
+      # Offline: compares the repository with the santi020k tool versions this Quality recommends.
+      - name: Check santi020k tool versions
+        run: pnpm exec quality stack check
+
+      - name: Verify repository
+        uses: santi020k/quality@92057e0741feb659d2e6b7fc7adea1a91fbea2fb # v4.5.1
+        with:
+          version: v4.5.1
+          changed-only: "false"
+          report-level: warning
+          fail-level: warning
+          require-checks: "true"
+          prune-cache: "true"
+
+  impact-plan:
+    name: Quality impact plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Set up Quality
+        uses: santi020k/quality/actions/setup-quality@92057e0741feb659d2e6b7fc7adea1a91fbea2fb # v4.5.1
+      - name: Record shadow plan
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          EVENT_NAME: ${{ github.event_name }}
+          HEAD_REF: ${{ github.head_ref }}
+        run: |
+          set -euo pipefail
+          if [[ "$EVENT_NAME" == pull_request && "$HEAD_REF" != release/* && -n "$BASE_SHA" ]]; then
+            quality impact plan --base "$BASE_SHA" --head HEAD --comparison merge-base --format json > "$RUNNER_TEMP/quality-impact-plan.json"
+          else
+            quality impact plan --full --format json > "$RUNNER_TEMP/quality-impact-plan.json"
+          fi
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: quality-impact-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/quality-impact-plan.json
+          if-no-files-found: error
+          retention-days: 7
+
+  gate:
+    name: Quality gate
+    if: always()
+    needs: [web, impact-plan]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require validation and planning
+        env:
+          WEB: ${{ needs.web.result }}
+          IMPACT: ${{ needs.impact-plan.result }}
+        run: |
+          for result in "$WEB" "$IMPACT"; do
+            [[ "$result" == success ]] || exit 1
+          done

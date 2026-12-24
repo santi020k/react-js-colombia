@@ -1,0 +1,113 @@
+---
+import Collapsible from '@santi020k/lumen-astro/components/Collapsible'
+
+import { copy, type Locale, topicsFor } from '../content'
+import { meetupsByYear, organizers, speakers, supporters } from '../data/meetups'
+import Layout from '../layouts/BaseLayout.astro'
+import { siteConfig } from '../site.config'
+
+import HeroShapes from './HeroShapes.astro'
+import JoinActions from './JoinActions.astro'
+import LeadOrganizers from './LeadOrganizers.astro'
+import MeetupYears from './MeetupYears.astro'
+
+import '../styles/home.css'
+
+interface Props {
+  locale: Locale
+}
+
+const { locale } = Astro.props
+const t = copy[locale]
+const years = meetupsByYear()
+// The years since the return in 2021 stay in view. The first three open on request.
+const recent = years.filter(({ year }) => year >= 2021)
+const older = years.filter(({ year }) => year < 2021)
+const credits = [
+  { names: organizers, title: t.people.organizers },
+  { names: speakers, title: t.people.speakers },
+  { names: supporters, title: t.people.supporters }
+]
+---
+
+<Layout {locale}>
+  <section aria-labelledby="hero-title" class="hero" data-hero-dots={siteConfig.members.count}>
+    <canvas aria-hidden="true"></canvas>
+    <div class="hero-stage" data-hero-stage><HeroShapes /></div>
+    <div class="hero-copy">
+      <h1 id="hero-title">{t.hero.title}</h1>
+      <p class="hero-lead">{t.hero.lead}</p>
+      <JoinActions {locale} />
+      <p class="hero-note">{t.hero.note}</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="why-title" class="section shell why" id="why">
+    <div class="section-copy">
+      <h2 id="why-title">{t.why.title}</h2>
+      <p>{t.why.lead}</p>
+    </div>
+    <ol class="topics">
+      {topicsFor(locale).map(topic => (
+        <li>
+          <a href={`#meetup-${topic.id}`}><span class="topic-year">{topic.year}</span> <span class="topic-name">{topic.label}</span></a>
+        </li>
+      ))}
+    </ol>
+    <p class="why-close">{t.why.close}</p>
+  </section>
+
+  <section aria-labelledby="next-title" class="section next" id="next">
+    <div class="shell next-inner">
+      <h2 id="next-title">{t.next.title}</h2>
+      <dl class="facts">
+        {t.next.items.map(item => (
+          <div class="fact">
+            <dt>{item.term}</dt>
+            <dd>
+              {item.detail}
+              {'blank' in item && <span aria-hidden="true" class="blank-name"></span>}
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <section aria-labelledby="talks-title" class="section shell" id="talks">
+    <div class="section-copy">
+      <h2 id="talks-title">{t.talks.title}</h2>
+      <p>{t.talks.lead}</p>
+    </div>
+    <MeetupYears {locale} years={recent} />
+    <Collapsible class="older" icon="plus">
+      <summary>{t.talks.older} {older.at(-1)?.year} {t.talks.to} {older[0]?.year}</summary>
+      <MeetupYears {locale} years={older} />
+    </Collapsible>
+  </section>
+
+  <section aria-labelledby="people-title" class="section shell people" id="people">
+    <h2 id="people-title">{t.people.title}</h2>
+    <div class="credits">
+      <h3>{t.people.leads}</h3>
+      <LeadOrganizers {locale} />
+    </div>
+    {credits.map(({ names, title }) => (
+      <div class="credits">
+        <h3>{title}</h3>
+        <ul class="names">{names.map(name => <li>{name}</li>)}</ul>
+      </div>
+    ))}
+  </section>
+
+  <section aria-labelledby="close-title" class="section shell close">
+    <h2 id="close-title">{t.close.title}</h2>
+    <p>{t.close.lead}</p>
+    <JoinActions {locale} />
+  </section>
+</Layout>
+
+<script>
+  import '../lib/hero-dots'
+  import '../lib/open-target'
+</script>
