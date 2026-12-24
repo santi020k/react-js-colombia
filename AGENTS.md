@@ -27,6 +27,7 @@ A single static Astro site for the ReactJS Colombia community. Use the Node.js v
   the hero for reduced motion and for browsers without JavaScript.
 - The hero must finish its opening within five seconds (WCAG 2.2.2).
 - `public/_headers` allows no inline scripts. Keep client code in processed `<script>` modules.
+  Cloudflare adds its Web Analytics script to the live pages, the only outside script allowed.
 - External links open a new tab through `ExternalLink` or Lumen's `newTab`.
 
 ## Checks
