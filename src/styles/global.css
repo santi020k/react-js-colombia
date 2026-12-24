@@ -141,15 +141,25 @@ h2 {
 
 /* The smallest phones fit the name beside the menu button. */
 @container ui-site-header (width < 22rem) {
+  .ui-site-header__inner {
+    column-gap: 0.5rem;
+  }
   .brand {
     font-size: 0.875rem;
   }
 }
 
 /* Just above the phone menu, tighter links keep the header on one line. */
-@container ui-site-header (40rem <= width < 46rem) {
+@container ui-site-header (40rem <= width < 50rem) {
+  .ui-site-header__inner {
+    column-gap: 0.5rem;
+  }
   .brand {
+    gap: 0.375rem;
     font-size: 0.875rem;
+  }
+  .language-link {
+    font-size: 0.9375rem;
   }
   .ui-site-header__panel {
     column-gap: 0.375rem;
