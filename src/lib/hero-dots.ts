@@ -171,8 +171,8 @@ const start = (hero: HTMLElement) => {
   const tick = (now: number) => {
     frame = 0
     if (!layout) return
-    // A hidden tab stops the clock, so nobody comes back to a finished opening.
-    elapsed += Math.min(now - (previous ?? now), 100)
+    // Real time, so a slow device skips frames and still finishes the opening within five seconds.
+    elapsed += now - (previous ?? now)
     previous = now
     const moving = draw(layout)
     hero.dataset['heroState'] = elapsed < settledAt ? 'opening' : 'settled'
@@ -186,6 +186,11 @@ const start = (hero: HTMLElement) => {
 
   resize()
   request()
+
+  // A hidden tab stops the clock, so nobody comes back to a finished opening.
+  document.addEventListener('visibilitychange', () => {
+    previous = undefined
+  })
 
   new ResizeObserver(() => {
     const { height, width } = hero.getBoundingClientRect()

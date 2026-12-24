@@ -52,7 +52,7 @@ const poster = (lines, { height, width }) => {
 export default defineConfig({
   root: fileURLToPath(new URL('../', import.meta.url)),
   cache: {
-    manifest: '.og/cache.json',
+    manifest: '.og-cache.json',
     sources: ['scripts/generate-og-images.mjs', 'scripts/type.mjs', 'src/data/shapes.json']
   },
   outputDirectory: 'public/og',

@@ -1,0 +1,18 @@
+{
+  "entries": {
+    "home.png": {
+      "baseDirectory": "public/og",
+      "digest": "9f390c097cb0311631912d74e6141fbb0460b2b9f01a1ecae34df85894ad7a5c",
+      "fingerprint": "97fc6d5c6502ca80e6033a150e6ff3d25edf6c22002c7b649962ea0e6c03dcbb",
+      "output": "home.png"
+    },
+    "home-en.png": {
+      "baseDirectory": "public/og",
+      "digest": "5ba1f740cfadf37f2a497b0c7715807d85d52783a44bb572a5bd0c6e4d2c8106",
+      "fingerprint": "0f0790e8ca3637b08fc9e6b42250b1e6a4447f3623a42bfce9c7d9423c89274e",
+      "output": "home-en.png"
+    }
+  },
+  "generatorVersion": "2.0.1",
+  "version": 3
+}

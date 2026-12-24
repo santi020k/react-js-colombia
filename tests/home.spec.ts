@@ -60,9 +60,13 @@ for (const { lang, other, otherPath, path, title } of pages) {
         await page.setViewportSize({ width, height: 844 })
         return page.locator('.ui-site-header').evaluate(header => header.getBoundingClientRect().height)
       }
-      expect(await headerHeight(320)).toBe(72)
-      expect(await headerHeight(641)).toBe(72)
-      expect(await headerHeight(740)).toBe(72)
+      // The spacing follows a new width one frame later, so wait for it.
+      await expect.poll(() => headerHeight(320)).toBe(72)
+      await expect.poll(() => headerHeight(640)).toBe(72)
+      await expect.poll(() => headerHeight(736)).toBe(72)
+      await expect.poll(() => headerHeight(740)).toBe(72)
+      await expect.poll(() => headerHeight(799)).toBe(72)
+      await expect.poll(() => headerHeight(800)).toBe(72)
     })
 
     test('switches language', async ({ isMobile, page }) => {
@@ -73,6 +77,14 @@ for (const { lang, other, otherPath, path, title } of pages) {
     })
   })
 }
+
+test('finishes its opening within five seconds on a slow device', async ({ page }) => {
+  await page.addInitScript(() => {
+    window.requestAnimationFrame = callback => window.setTimeout(() => callback(performance.now()), 400)
+  })
+  await page.goto('/')
+  await expect(page.locator('.hero')).toHaveAttribute('data-hero-state', 'settled', { timeout: 5000 })
+})
 
 test('shows the finished year at once to visitors who ask for less motion', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
